@@ -1,0 +1,58 @@
+[
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5",
+  "reynolds": "1e4",
+  "schmidt": "1e1",
+  "traj": 2,
+  "offset": 152
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5",
+  "reynolds": "5e5",
+  "schmidt": "2e0",
+  "traj": 2,
+  "offset": 98
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_1e5_Schmidt_5e0.hdf5",
+  "reynolds": "1e5",
+  "schmidt": "5e0",
+  "traj": 1,
+  "offset": 81
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_1e5_Schmidt_1e0.hdf5",
+  "reynolds": "1e5",
+  "schmidt": "1e0",
+  "traj": 2,
+  "offset": 147
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5",
+  "reynolds": "1e5",
+  "schmidt": "2e0",
+  "traj": 3,
+  "offset": 61
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_5e4_Schmidt_5e-1.hdf5",
+  "reynolds": "5e4",
+  "schmidt": "5e-1",
+  "traj": 0,
+  "offset": 74
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5",
+  "reynolds": "1e5",
+  "schmidt": "1e-1",
+  "traj": 0,
+  "offset": 47
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/valid/shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+  "reynolds": "1e4",
+  "schmidt": "5e-1",
+  "traj": 3,
+  "offset": 48
+ }
+]

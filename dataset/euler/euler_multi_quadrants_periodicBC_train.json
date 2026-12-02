@@ -1,0 +1,254 @@
+[
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 258,
+  "offset": 42
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.33_H2O_20.hdf5",
+  "gamma": 1.3300000429153442,
+  "traj": 377,
+  "offset": 60
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.453_H2_-76.hdf5",
+  "gamma": 1.4529999494552612,
+  "traj": 304,
+  "offset": 71
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 46,
+  "offset": 12
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.365_Dry_air_1000.hdf5",
+  "gamma": 1.3650000095367432,
+  "traj": 122,
+  "offset": 45
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.13_C3H8_16.hdf5",
+  "gamma": 1.1299999952316284,
+  "traj": 165,
+  "offset": 55
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.3_CO2_20.hdf5",
+  "gamma": 1.2999999523162842,
+  "traj": 260,
+  "offset": 40
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 354,
+  "offset": 26
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.4_Dry_air_20.hdf5",
+  "gamma": 1.399999976158142,
+  "traj": 94,
+  "offset": 70
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.365_Dry_air_1000.hdf5",
+  "gamma": 1.3650000095367432,
+  "traj": 390,
+  "offset": 61
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.365_Dry_air_1000.hdf5",
+  "gamma": 1.3650000095367432,
+  "traj": 58,
+  "offset": 56
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 161,
+  "offset": 66
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 10,
+  "offset": 33
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 199,
+  "offset": 7
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.33_H2O_20.hdf5",
+  "gamma": 1.3300000429153442,
+  "traj": 42,
+  "offset": 70
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 364,
+  "offset": 1
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.365_Dry_air_1000.hdf5",
+  "gamma": 1.3650000095367432,
+  "traj": 352,
+  "offset": 11
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.33_H2O_20.hdf5",
+  "gamma": 1.3300000429153442,
+  "traj": 266,
+  "offset": 51
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.4_Dry_air_20.hdf5",
+  "gamma": 1.399999976158142,
+  "traj": 389,
+  "offset": 0
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 52,
+  "offset": 63
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 119,
+  "offset": 42
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.3_CO2_20.hdf5",
+  "gamma": 1.2999999523162842,
+  "traj": 94,
+  "offset": 31
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.4_Dry_air_20.hdf5",
+  "gamma": 1.399999976158142,
+  "traj": 67,
+  "offset": 41
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.22_C2H6_15.hdf5",
+  "gamma": 1.2200000286102295,
+  "traj": 170,
+  "offset": 8
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.3_CO2_20.hdf5",
+  "gamma": 1.2999999523162842,
+  "traj": 354,
+  "offset": 24
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.22_C2H6_15.hdf5",
+  "gamma": 1.2200000286102295,
+  "traj": 172,
+  "offset": 28
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.453_H2_-76.hdf5",
+  "gamma": 1.4529999494552612,
+  "traj": 295,
+  "offset": 30
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.13_C3H8_16.hdf5",
+  "gamma": 1.1299999952316284,
+  "traj": 388,
+  "offset": 18
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.404_H2_100_Dry_air_-15.hdf5",
+  "gamma": 1.4040000438690186,
+  "traj": 132,
+  "offset": 69
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 74,
+  "offset": 57
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.3_CO2_20.hdf5",
+  "gamma": 1.2999999523162842,
+  "traj": 226,
+  "offset": 11
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 126,
+  "offset": 10
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.4_Dry_air_20.hdf5",
+  "gamma": 1.399999976158142,
+  "traj": 181,
+  "offset": 40
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.453_H2_-76.hdf5",
+  "gamma": 1.4529999494552612,
+  "traj": 88,
+  "offset": 65
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 118,
+  "offset": 62
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.404_H2_100_Dry_air_-15.hdf5",
+  "gamma": 1.4040000438690186,
+  "traj": 65,
+  "offset": 13
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 95,
+  "offset": 38
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.22_C2H6_15.hdf5",
+  "gamma": 1.2200000286102295,
+  "traj": 201,
+  "offset": 70
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.33_H2O_20.hdf5",
+  "gamma": 1.3300000429153442,
+  "traj": 70,
+  "offset": 37
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.22_C2H6_15.hdf5",
+  "gamma": 1.2200000286102295,
+  "traj": 4,
+  "offset": 15
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.453_H2_-76.hdf5",
+  "gamma": 1.4529999494552612,
+  "traj": 189,
+  "offset": 70
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/train/euler_multi_quadrants_periodicBC_gamma_1.13_C3H8_16.hdf5",
+  "gamma": 1.1299999952316284,
+  "traj": 302,
+  "offset": 42
+ }
+]

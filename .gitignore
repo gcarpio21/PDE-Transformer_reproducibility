@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+
+*.hdf5
+*.h5
+*.npy
+
+*.pt
+*.pth
+
+logs/*.log

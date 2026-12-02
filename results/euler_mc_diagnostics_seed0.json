@@ -1,0 +1,51 @@
+{
+  "init": {
+    "in_proj_shape": [
+      96,
+      5,
+      4,
+      4
+    ],
+    "out_proj_shape": [
+      80,
+      192,
+      3,
+      3
+    ],
+    "zero_input_channels": [
+      2,
+      3,
+      4
+    ],
+    "added_parameters": 87600,
+    "output_magnitude_random_input": [
+      0.256582,
+      0.239912,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "finetuned": {
+    "checkpoint": "results/euler_ft_mc_seed0.pt",
+    "out_proj_row_norm_per_channel": [
+      0.484831,
+      0.46757,
+      0.437496,
+      0.445023,
+      0.44867
+    ]
+  },
+  "rollout": {
+    "n_trajectories": 3,
+    "frames_scored": 28,
+    "per_channel_nrmse": {
+      "energy": 1.0544,
+      "density": 1.1283,
+      "pressure": 1.1029,
+      "momentum_x": 1.0822,
+      "momentum_y": 1.1385
+    },
+    "pooled_nrmse": 1.1045
+  }
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.22_C2H6_15.hdf5",
+  "gamma": 1.2200000286102295,
+  "traj": 46,
+  "offset": 16
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 20,
+  "offset": 19
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.22_C2H6_15.hdf5",
+  "gamma": 1.2200000286102295,
+  "traj": 45,
+  "offset": 4
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.13_C3H8_16.hdf5",
+  "gamma": 1.1299999952316284,
+  "traj": 16,
+  "offset": 10
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.404_H2_100_Dry_air_-15.hdf5",
+  "gamma": 1.4040000438690186,
+  "traj": 13,
+  "offset": 69
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.404_H2_100_Dry_air_-15.hdf5",
+  "gamma": 1.4040000438690186,
+  "traj": 36,
+  "offset": 50
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.3_CO2_20.hdf5",
+  "gamma": 1.2999999523162842,
+  "traj": 33,
+  "offset": 67
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.365_Dry_air_1000.hdf5",
+  "gamma": 1.3650000095367432,
+  "traj": 43,
+  "offset": 35
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.13_C3H8_16.hdf5",
+  "gamma": 1.1299999952316284,
+  "traj": 35,
+  "offset": 66
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/test/euler_multi_quadrants_periodicBC_gamma_1.13_C3H8_16.hdf5",
+  "gamma": 1.1299999952316284,
+  "traj": 45,
+  "offset": 30
+ }
+]

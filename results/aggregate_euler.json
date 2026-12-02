@@ -1,0 +1,74 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cells": {
+    "SC_pretrained": {
+      "status": "OK",
+      "n_seeds": 1,
+      "mean": 0.5353437662124634,
+      "spread": 0.0,
+      "values": [
+        0.5353437662124634
+      ],
+      "paths": [
+        "results\\euler_ft_sc_seed0.json"
+      ]
+    },
+    "SC_scratch": {
+      "status": "OK",
+      "n_seeds": 1,
+      "mean": 0.703368067741394,
+      "spread": 0.0,
+      "values": [
+        0.703368067741394
+      ],
+      "paths": [
+        "results\\euler_ft_sc_scratch_seed0.json"
+      ]
+    },
+    "MC_partial": {
+      "status": "OK",
+      "n_seeds": 1,
+      "mean": 1.1290912628173828,
+      "spread": 0.0,
+      "values": [
+        1.1290912628173828
+      ],
+      "paths": [
+        "results\\euler_ft_mc_seed0.json"
+      ]
+    },
+    "MC_scratch": {
+      "status": "OK",
+      "n_seeds": 1,
+      "mean": 0.7793346047401428,
+      "spread": 0.0,
+      "values": [
+        0.7793346047401428
+      ],
+      "paths": [
+        "results\\euler_ft_mc_scratch_seed0.json"
+      ]
+    }
+  },
+  "status": "OK",
+  "per_seed": {
+    "0": {
+      "gain_SC": 0.2388853137283847,
+      "gain_MC": -0.4487888205527085,
+      "ratio": null
+    }
+  },
+  "gains": {
+    "gain_SC": 0.2388853137283847,
+    "gain_MC": -0.4487888205527085,
+    "ratio": null,
+    "ratio_undefined_reason": "MC gain is not positive, so the SC/MC gain ratio has no meaning",
+    "ratio_spread": 0.0,
+    "C1_SC_beats_MC": true,
+    "C2_scratch_gap": 0.0974761502141672
+  }
+}

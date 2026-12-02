@@ -1,0 +1,50 @@
+[
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 17,
+  "offset": 36
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 22,
+  "offset": 56
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.4_Dry_air_20.hdf5",
+  "gamma": 1.399999976158142,
+  "traj": 26,
+  "offset": 11
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.3_CO2_20.hdf5",
+  "gamma": 1.2999999523162842,
+  "traj": 4,
+  "offset": 49
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.76_Ar_-180.hdf5",
+  "gamma": 1.7599999904632568,
+  "traj": 43,
+  "offset": 40
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.597_H2_-181.hdf5",
+  "gamma": 1.597000002861023,
+  "traj": 9,
+  "offset": 30
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.404_H2_100_Dry_air_-15.hdf5",
+  "gamma": 1.4040000438690186,
+  "traj": 8,
+  "offset": 37
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/euler_multi_quadrants_periodicBC/data/valid/euler_multi_quadrants_periodicBC_gamma_1.4_Dry_air_20.hdf5",
+  "gamma": 1.399999976158142,
+  "traj": 30,
+  "offset": 23
+ }
+]

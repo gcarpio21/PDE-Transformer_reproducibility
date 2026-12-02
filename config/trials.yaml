@@ -1,0 +1,333 @@
+# trials.yaml - Declared experiment matrix (pre-registration)
+#
+# This file is written BEFORE results are inspected. It fixes, in advance, which runs
+# are performed, what each one tests, and which paper claim it is allowed to support.
+# The purpose is to prevent post-hoc story selection: if a claim has no listed run,
+# the paper may not report a number for it.
+#
+# Source of claims: Holzschuh et al., ICML 2025.
+#   Table 3 (p.7): 2x2 factorial of {SC, MC} x {Scratch, Pre-trained}, shear flow.
+#                  SC  scratch 0.199 -> pre-trained 0.125  (improvement 37.19%)
+#                  MC  scratch 0.178 -> pre-trained 0.163  (improvement  8.43%)
+#   Text (p.7):    "While the performance of models without pre-training is similar,
+#                  the SC version provides a greater performance boost on downstream
+#                  tasks when pre-trained weights are used." ... "2.7x to 4.4x".
+#
+# Status vocabulary:
+#   done    = produced the result quoted in this study
+#   READY   = runnable, no result recorded
+#   BLOCKED = true external impossibility (none currently)
+#
+# Metric for every configuration: mean nRMSE over the FIRST 20 rollout steps (Table 3 caption),
+# computed by pdetransformer.metric.SimulationMSE(normalized=True) - the authors` own
+# Eq. 4 implementation - on the v2.0 test split, in the datamodule`s normalised space
+# (the authors` convention). Driver: code/evaluation/eval_zeroshot_shearflow.py.
+# All script paths below are relative to the repository root.
+
+meta:
+  dataset: shear_flow            # The Well, 256x512, 4 channels
+  test_split: dataset/well/shear_flow_test.hdf5   # 10 trajectories, official v2.0 split
+  val_split:  dataset/well/shear_flow_valid.hdf5  # 8 trajectories, v2.0 disjoint valid pool
+  train_split: dataset/well/shear_flow_train.hdf5 # 42 trajectories, v2.0 train pool
+  metric: nrmse_first_20
+  device: RX 9070 XT (ROCm 7.2.1)
+  miopen: FAST                   # never vary batch size mid-experiment
+
+hypotheses:
+  # ---------------------------------------------------------------------------
+  # What the paper actually reports for shear flow. ALL FOUR cells are TRAINED
+  # models. Table 3 columns are initialisation, not adaptation: "Scratch" = trained
+  # from random init, "Pre-trained" = trained starting from pretrained weights.
+  # The paper reports no quantitative zero-shot number; "zero-shot" occurs 0 times.
+  # Two figures leave adaptation status unstated (Fig. 9 and Figs 25-27), and
+  # App. B.4 studies LoRA adaptation.
+  # ---------------------------------------------------------------------------
+  C1:
+    statement: >
+      With pretrained initialisation and equal fine-tuning, SC beats MC on shear
+      flow: 0.125 vs 0.163 (Table 3, Pre-trained column, read across rows).
+      FT-MC is only partially pretrained (D7: input conv and output projection
+      expanded 2->4), so this is a modified reproduction of C1, not a replication.
+    supports: [FT-SC, FT-MC]
+    paper_values: {SC: 0.125, MC: 0.163}
+    falsified_if: FT-MC.nrmse_first_20 <= FT-SC.nrmse_first_20
+  C2:
+    statement: >
+      Without pretraining the two representations are equivalent; MC is in fact
+      marginally better in the paper (0.178 vs 0.199). This is a NEGATIVE claim and
+      the one most likely to break under a reduced budget.
+    supports: [FT-SC-SCRATCH, FT-MC-SCRATCH]
+    paper_values: {SC: 0.199, MC: 0.178}
+    falsified_if: >
+      |FT-SC-SCRATCH - FT-MC-SCRATCH| is large, i.e. SC-from-scratch is already
+      clearly better than MC-from-scratch before any pretraining is involved.
+  C3:
+    statement: >
+      The gain from pretrained initialisation is larger for SC than for MC
+      (37.19% vs 8.43%, described in the text as 2.7x-4.4x). This is an INTERACTION
+      of the two axes and cannot be tested by pretrained-vs-scratch alone or by
+      SC-vs-MC alone. This is the interaction this study selects; it is
+      not the paper's headline claim.
+    supports: [FT-SC, FT-MC, FT-SC-SCRATCH, FT-MC-SCRATCH]
+    paper_values: {gain_SC_pct: 37.19, gain_MC_pct: 8.43, ratio: 4.41}
+    gains:
+      gain_SC: (FT-SC-SCRATCH.nrmse_first_20 - FT-SC.nrmse_first_20) / FT-SC-SCRATCH.nrmse_first_20
+      gain_MC: (FT-MC-SCRATCH.nrmse_first_20 - FT-MC.nrmse_first_20) / FT-MC-SCRATCH.nrmse_first_20
+      ratio:   gain_SC / gain_MC
+    falsified_if: ratio <= 1
+
+  # ---------------------------------------------------------------------------
+  # EXTENSIONS. These test behaviour the paper does NOT report, so they cannot
+  # confirm or refute a published number. They are reported as new measurements.
+  # ---------------------------------------------------------------------------
+  X1:
+    kind: extension
+    statement: >
+      Zero-shot (no adaptation at all) behaviour of the released sc-s checkpoint on
+      an unseen physical regime. No paper reference value exists. Reported on the
+      0-1 nRMSE scale (0 = perfect, 1 = the zero predictor by Eq. 4).
+    supports: [ZS-SC]
+    paper_reference: null
+    note: >
+      Do not phrase as a reproduction of a paper claim. The paper evaluates Fig. 1
+      qualitatively on the 16-PDE pretraining set "given initial conditions only",
+      which is in-distribution and carries no nRMSE.
+  X2:
+    kind: extension
+    statement: >
+      The pretraining gain (C3) repeats on a second, never-seen channel set:
+      [energy, density, pressure, momentum_x, momentum_y] of compressible Euler with
+      piecewise-constant quadrant initial conditions (shocks), none of which occurs in
+      the pretraining vocabulary (density, concentration, velocity, vorticity) except
+      density. Tested on The Well's euler_multi_quadrants_periodicBC, which is held out
+      entirely. Amended 2026-12-02: replaces the MHD lid-driven cavity target.
+    supports: [ZS-SC-EULER, FT-SC-EULER, FT-SC-SCRATCH-EULER, FT-MC-EULER, FT-MC-SCRATCH-EULER]
+    paper_reference: null
+
+
+# ---------------------------------------------------------------------------
+# Condition matrix: {representation} x {initialisation} x {this run adapts or not}
+# ---------------------------------------------------------------------------
+configurations:
+
+  # --- X1 extension: no adaptation. THE PAPER REPORTS NO COMPARABLE NUMBER.
+  - id: ZS-SC
+    kind: zero_shot
+    initialisation: pretrained
+    representation: SC
+    init: thuerey-group/pde-transformer:sc-s
+    script: code/evaluation/eval_zeroshot_shearflow.py
+    paper_reference: null          # NOT 0.125: that cell is fine-tuned
+    tests: [X1]
+
+  # --- C3 numerator for SC: Table 3 Pre-trained column, SC row, after fine-tuning.
+  - id: FT-SC
+    kind: finetune
+    initialisation: pretrained
+    representation: SC
+    init: thuerey-group/pde-transformer:sc-s
+    script: code/training/train_finetune_shearflow.py
+    args: [--configuration, sc-pretrained, --lr, "5e-6", --accum, "4", --steps, "400", --seed, "0", --trial-id, FT-SC]
+    paper_reference: 0.125
+    tests: [C1, C3]
+
+  # --- C2 first half + C3 denominator for SC.
+  - id: FT-SC-SCRATCH
+    kind: finetune
+    initialisation: scratch
+    representation: SC
+    init: random (PDE-S, seed fixed)
+    script: code/training/train_finetune_shearflow.py
+    args: [--configuration, sc-scratch, --lr, "5e-6", --accum, "4", --steps, "400", --seed, "0", --trial-id, FT-SC-SCRATCH]
+    paper_reference: 0.199
+    tests: [C2, C3]
+    caveat: >
+      Paper's scratch column is trained to convergence. A reduced-budget scratch run
+      will be far worse than 0.199. Only the DIRECTION of the SC-vs-MC gap is
+      comparable, never the absolute cell value.
+
+  # --- C1 second half + C3 numerator for MC.
+  - id: FT-MC
+    kind: finetune
+    initialisation: pretrained
+    label: partially_pretrained
+    representation: MC
+    init: thuerey-group/pde-transformer:mc-s (2-channel; input and output expanded 2->4, D7)
+    script: code/training/train_finetune_shearflow.py
+    args: [--configuration, mc-pretrained, --lr, "5e-6", --accum, "4", --steps, "400", --seed, "0", --trial-id, FT-MC]
+    paper_reference: 0.163
+    tests: [C1, C3]
+    status: done
+    requires: >
+      Design resolved (D7). Implemented in code/model/resize_mc_embedder.py only; the
+      conditioning and rollout are the library`s.
+
+  # --- C2 second half + C3 denominator for MC. Required, not optional.
+  - id: FT-MC-SCRATCH
+    kind: finetune
+    initialisation: scratch
+    representation: MC
+    init: random (PDE-S, MC, seed fixed)
+    script: code/training/train_finetune_shearflow.py
+    args: [--configuration, mc-scratch, --lr, "5e-6", --accum, "4", --steps, "400", --seed, "0", --trial-id, FT-MC-SCRATCH]
+    tests: [C2, C3]
+    paper_reference: 0.178
+    status: done
+    requires: >
+      Design resolved (D7). The MC branch in the trainer only (conditioning and rollout
+      are the library`s). This configuration does not load mc-s, so the 2->4 resize is
+      not needed. It is required for C2 and C3.
+
+
+  # --- Extension: never-seen channel set, second task (amended 2026-12-02).
+  # Data: The Well euler_multi_quadrants_periodicBC, drawn 42/8/10 from the official
+  # split, one 30-frame window per trajectory (seed 0). Resolution 256x256 for every
+  # configuration (downsample 2 of the 512x512 native), matching the checkpoint's
+  # pretraining resolution; native is measured infeasible for SC (19.1 GB peak on a
+  # 15.9 GB card). Protocol otherwise identical to the shear-flow matrix.
+  - id: ZS-SC-EULER
+    kind: zero_shot
+    initialisation: pretrained
+    representation: SC
+    init: thuerey-group/pde-transformer:sc-s
+    script: code/evaluation/eval_zeroshot_euler.py
+    data: dataset/euler
+    status: READY
+    tests: [X2]
+    note: >
+      Our extension: the paper contains no zero-shot evaluation anywhere.
+
+  - id: FT-SC-EULER
+    kind: finetune
+    initialisation: pretrained
+    representation: SC
+    init: thuerey-group/pde-transformer:sc-s
+    script: code/training/train_finetune_euler.py
+    args: [--configuration, sc-pretrained, --lr, "5e-6", --accum, "4", --steps, "400", --downsample, "2", --seed, "0"]
+    status: READY
+    tests: [X2]
+
+  - id: FT-SC-SCRATCH-EULER
+    kind: finetune
+    initialisation: scratch
+    representation: SC
+    init: random (PDE-S, seed fixed)
+    script: code/training/train_finetune_euler.py
+    args: [--configuration, sc-scratch, --lr, "5e-6", --accum, "4", --steps, "400", --downsample, "2", --seed, "0"]
+    status: READY
+    tests: [X2]
+
+  - id: FT-MC-EULER
+    kind: finetune
+    initialisation: pretrained
+    label: partially_pretrained
+    representation: MC
+    init: thuerey-group/pde-transformer:mc-s (2-channel; input and output expanded 2->5, D7)
+    script: code/training/train_finetune_euler.py
+    args: [--configuration, mc-pretrained, --lr, "5e-6", --accum, "4", --steps, "400", --downsample, "2", --seed, "0"]
+    status: READY
+    tests: [X2]
+
+  - id: FT-MC-SCRATCH-EULER
+    kind: finetune
+    initialisation: scratch
+    representation: MC
+    init: random (PDE-S, MC, seed fixed)
+    script: code/training/train_finetune_euler.py
+    args: [--configuration, mc-scratch, --lr, "5e-6", --accum, "4", --steps, "400", --downsample, "2", --seed, "0"]
+    status: READY
+    tests: [X2]
+
+  # Retired 2026-12-02: the MHD configurations (MHD-ZS, MHD-FT-SC) are withdrawn.
+  # The Well's MHD family is 3D-only, the released architecture is 2D-only, and the
+  # only 2D magnetised option (MATEY, Zenodo 10.5281/zenodo.19857524) is small and
+  # thinly used.
+
+# ---------------------------------------------------------------------------
+# Known, unavoidable deviations from the published protocol.
+# Each must be reported in the paper's limitations table.
+# ---------------------------------------------------------------------------
+deviations:
+  - id: D1
+    what: Reduced training budget (steps, not epochs)
+    paper: 2000 epochs, eff. batch 256, ~9500 optimizer steps
+    ours: 400 steps, eff. batch 4
+    reason: ~4480 GPU-hours for the full protocol on one RX 9070 XT
+  - id: D2
+    what: Learning rate
+    paper: 4e-5
+    ours: 5e-6
+    reason: sqrt-scaling by sqrt(4/256); 4e-5 destroys the checkpoint at batch 4
+  - id: D3
+    what: Data split AND substrate
+    paper: The Well's shipped train/valid/test (v1.0, December 2024)
+    ours: the official corrected v2.0 release (Flatiron, October 2026) — per pair, the
+      40 ICs split 32/4/4 with no IC shared (seed 20261010); we draw 42/8/10 seeded
+      from those disjoint pools
+    reason: >
+      In v1.0, 90% of shipped test trajectories duplicate a train trajectory,
+      but the paper drew only 42 of 896 train slots, so the expected contamination
+      of its 10-trajectory draw is about 2.1 (0.65 for ours) — unverifiable without
+      the authors' sampling seed. Rather than re-implement the fix, we adopt the
+      data authors' corrected release: the no-leakage property is
+      theirs, verified by our hash audit. Consequence: our evaluation trajectories
+      differ from the paper's draw, and clean-test numbers should be WORSE than
+      numbers on a leaky test set — the data authors' own v1-vs-v2 benchmark delta
+      (VRMSE ~6-10x) shows the same direction. Training pool is essentially
+      unchanged (v2.0 train = v1.0 train except one duplicated trajectory).
+  - id: D4
+    what: Constant normalisation for (Re, Sc)
+    paper: not documented
+    ours: mean-std over the 28 released files, with a log/none ablation
+    reason: no Well config shipped with the checkpoint
+  - id: D5
+    what: Hardware / precision
+    paper: multi-GPU, mixed precision, H100-class
+    ours: single RX 9070 XT, fp32, no FlashAttention
+    reason: platform
+  - id: D6
+    what: Resolution
+    paper: native 256x512
+    ours: 128x256 for the four-configuration matrix
+    reason: >
+      Native costs 6.62 s per sample-pass and 8.4 GB; pooled costs 1.55 s and
+      2.4 GB. All configurations share 128x256, so the comparison stays internally valid,
+      but absolute values are not comparable to Table 3.
+  - id: D7
+    what: MC input projection and output projection
+    paper: MC checkpoint used as released (in_channels = 2)
+    ours: x_embedder.proj expanded 2->4 (copy 2, zero-init 2) and final_layer.out_proj
+      expanded 2->4 (patch-interleaved copy, zero-init 2); +58,400 = 0.176%
+    reason: >
+      The released mc-s takes 2 input channels; shear flow has 4 fields. It
+      also emits 2, so the input fix alone yields a 4-in/2-out model. Combined
+      delta is 58,400 of 33.19 M parameters (0.176%). MC configurations are labelled
+      partially pretrained, never pretrained. Field-to-slice correspondence is
+      arbitrary and must be reported.
+  - id: D8
+    what: Euler resolution
+    paper: no euler number exists; The Well distributes the data at native 512x512
+    ours: 256x256 (downsample 2) for every euler configuration
+    reason: >
+      SC at native peaks at 19.1 GB on a 15.9 GB card, so ROCm spills to host
+      RAM and a run costs 192 min instead of the 17.4 min measured at 256x256
+      (seed 0, euler_ft_sc_seed0.json). MC at native is affordable but
+      cannot be used alone, because mixing resolutions between representations
+      breaks the controlled comparison. 256x256 is also the checkpoint's pretraining
+      resolution. Absolute values are therefore not comparable to the VRMSE numbers
+      The Well publishes for this dataset.
+  - id: D9
+    what: MC expansion on a 5-channel target
+    paper: no euler number exists; MC is used as released (2 channels)
+    ours: x_embedder.proj and final_layer.out_proj expanded 2->5; +87,600 parameters
+    reason: >
+      Euler has five fields, so the D7 rule (copy the released slices, zero the
+      rest) leaves input channels 2-4 and output channels 2-4 at exactly zero at
+      initialisation - pressure and both momenta are invisible to the model and predicted
+      as the mean until fine-tuning moves them. Seed 0: FT-MC 1.1291 versus
+      FT-MC-SCRATCH 0.7793, a negative gain. Note that the zero rows do NOT survive
+      training (measured: row norms 0.44 after fine-tuning) and the rollout error is
+      uniform across all five channels, so the negative gain is a rollout/transfer
+      failure, not a missing-channel artefact. The euler MC row must be reported as
+      "2 of 5 input slots initialised from pretrained weights" (channel semantics of
+      mc-s unestablished), and the mechanism must be described as unestablished.

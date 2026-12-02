@@ -1,0 +1,16 @@
+# Pins required to make pdetransformer work in a fresh 2026 env.
+# Install with:  python -m pip install -r fix_transformers.txt -c constraints.txt
+
+# (1) transformers 5.x removed find_pruneable_heads_and_indices / prune_linear_layer
+# from transformers.pytorch_utils (present in v4.42.3, gone in v5.0.0), which
+# pdetransformer.core.separate_channels imports directly.
+transformers>=4.42.3,<5
+
+# (2) Consequence of (1): transformers 4.57 needs huggingface-hub<1.0, but
+# diffusers>=0.42 needs hub>=1.32 -> no hub version satisfies both.
+# Downgrade diffusers to the hub-0.x era (repo was developed against 0.28).
+diffusers>=0.28.2,<0.33
+
+# (3) setuptools removed pkg_resources in v82.0.0 (fresh envs ship 84.x);
+# lightning-bolts (archived 2022) still imports it.
+setuptools==75.8.0

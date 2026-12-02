@@ -1,0 +1,72 @@
+[
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_5e5_Schmidt_5e0.hdf5",
+  "reynolds": "5e5",
+  "schmidt": "5e0",
+  "traj": 1,
+  "offset": 33
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_1e4_Schmidt_5e0.hdf5",
+  "reynolds": "1e4",
+  "schmidt": "5e0",
+  "traj": 3,
+  "offset": 38
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_1e4_Schmidt_2e-1.hdf5",
+  "reynolds": "1e4",
+  "schmidt": "2e-1",
+  "traj": 0,
+  "offset": 9
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_1e5_Schmidt_5e0.hdf5",
+  "reynolds": "1e5",
+  "schmidt": "5e0",
+  "traj": 2,
+  "offset": 20
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_5e5_Schmidt_1e-1.hdf5",
+  "reynolds": "5e5",
+  "schmidt": "1e-1",
+  "traj": 0,
+  "offset": 138
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5",
+  "reynolds": "5e4",
+  "schmidt": "2e-1",
+  "traj": 1,
+  "offset": 100
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_1e5_Schmidt_2e-1.hdf5",
+  "reynolds": "1e5",
+  "schmidt": "2e-1",
+  "traj": 0,
+  "offset": 134
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+  "reynolds": "1e4",
+  "schmidt": "5e-1",
+  "traj": 0,
+  "offset": 70
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+  "reynolds": "1e4",
+  "schmidt": "5e-1",
+  "traj": 3,
+  "offset": 133
+ },
+ {
+  "url": "https://sdsc-users.flatironinstitute.org/~polymathic/data/the_well/datasets/shear_flow/data/test/shear_flow_Reynolds_5e5_Schmidt_1e-1.hdf5",
+  "reynolds": "5e5",
+  "schmidt": "1e-1",
+  "traj": 2,
+  "offset": 60
+ }
+]

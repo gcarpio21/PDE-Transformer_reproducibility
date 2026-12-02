@@ -1,0 +1,53 @@
+{
+  "status": "OK",
+  "cells": {
+    "SC_pretrained": {
+      "status": "OK",
+      "path": "results\\ft_sc.json",
+      "nrmse_first_20": 0.3228675425052643,
+      "downsample": 1,
+      "steps": 400,
+      "seed": 0,
+      "data": "project/dataset/well",
+      "args": "--configuration sc-pretrained --steps 400 --accum 4 --lr 5e-06 --seed 0 --downsample 1"
+    },
+    "SC_scratch": {
+      "status": "OK",
+      "path": "results\\ft_sc_scratch.json",
+      "nrmse_first_20": 0.5324235558509827,
+      "downsample": 1,
+      "steps": 400,
+      "seed": 0,
+      "data": "project/dataset/well",
+      "args": "--configuration sc-scratch --steps 400 --accum 4 --lr 5e-06 --seed 0 --downsample 1"
+    },
+    "MC_partial": {
+      "status": "OK",
+      "path": "results\\ft_mc.json",
+      "nrmse_first_20": 0.4987221360206604,
+      "downsample": 1,
+      "steps": 400,
+      "seed": 0,
+      "data": "project/dataset/well",
+      "args": "--configuration mc-pretrained --steps 400 --accum 4 --lr 5e-06 --seed 0 --downsample 1"
+    },
+    "MC_scratch": {
+      "status": "OK",
+      "path": "results\\ft_mc_scratch.json",
+      "nrmse_first_20": 0.5585259199142456,
+      "downsample": 1,
+      "steps": 400,
+      "seed": 0,
+      "data": "project/dataset/well",
+      "args": "--configuration mc-scratch --steps 400 --accum 4 --lr 5e-06 --seed 0 --downsample 1"
+    }
+  },
+  "gains": {
+    "gain_SC": 0.393588921907824,
+    "gain_MC": 0.10707432146169206,
+    "ratio": 3.675847920723347,
+    "ratio_undefined_reason": null,
+    "C1_SC_beats_MC": true,
+    "C2_scratch_gap": 0.0467343826536656
+  }
+}
